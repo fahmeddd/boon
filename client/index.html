@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>boon.</title>
+  <meta name="description" content="Community map of food, water, shelter and first aid after a disaster.">
+  <!-- Leaflet draws the map using free OpenStreetMap data, so no Google API key is needed -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/">boon<b>.</b></a>
+  <nav>
+    <button id="about-btn" class="link">About.</button>
+    <button id="report-btn" class="primary">Report.</button>
+  </nav>
+</header>
+
+<main id="map" aria-label="Map of community reports"></main>
+
+<div class="legend" aria-hidden="true">
+  <span><i class="dot ok"></i>Has supplies</span>
+  <span><i class="dot mixed"></i>Some shortages</span>
+  <span><i class="dot need"></i>Needs help</span>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Report panel: sits beside the map (bottom sheet on phones) so you can still move the pin -->
+<aside id="panel" class="panel" hidden aria-labelledby="panel-title">
+  <div class="panel-head">
+    <h2 id="panel-title">Report a case.</h2>
+    <button class="close" id="panel-close" aria-label="Close">&times;</button>
+  </div>
+
+  <form id="report-form" novalidate>
+    <p class="hint" id="pin-hint">Drag the green pin, or tap the map, to mark where you are.</p>
+    <button type="button" id="locate-btn" class="ghost">Use my location</button>
+
+    <h3>What's the situation here?</h3>
+    <div class="resources">
+      <!-- name = the field the server expects -->
+      <div class="res" role="radiogroup" aria-label="Food">
+        <span class="res-name"><img src="img/food.png" alt="">Food</span>
+        <label><input type="radio" name="food" value="available"><span>Available</span></label>
+        <label><input type="radio" name="food" value="unavailable"><span>Unavailable</span></label>
+      </div>
+      <div class="res" role="radiogroup" aria-label="Water">
+        <span class="res-name"><img src="img/water.png" alt="">Water</span>
+        <label><input type="radio" name="water" value="available"><span>Available</span></label>
+        <label><input type="radio" name="water" value="unavailable"><span>Unavailable</span></label>
+      </div>
+      <div class="res" role="radiogroup" aria-label="Shelter">
+        <span class="res-name"><img src="img/shelter.png" alt="">Shelter</span>
+        <label><input type="radio" name="shelter" value="available"><span>Available</span></label>
+        <label><input type="radio" name="shelter" value="unavailable"><span>Unavailable</span></label>
+      </div>
+      <div class="res" role="radiogroup" aria-label="First aid">
+        <span class="res-name"><img src="img/first_aid.png" alt="">First aid</span>
+        <label><input type="radio" name="firstAid" value="available"><span>Available</span></label>
+        <label><input type="radio" name="firstAid" value="unavailable"><span>Unavailable</span></label>
+      </div>
+    </div>
+    <p class="hint">Skip any you don't know. Tap a choice again to clear it.</p>
+
+    <label class="field">Details (optional)
+      <textarea name="note" maxlength="500" rows="3" placeholder="e.g. Shelter at the high school gym, about 40 cots left"></textarea>
+    </label>
+    <label class="field">Your name (optional)
+      <input name="author" maxlength="60" autocomplete="nickname">
+    </label>
+
+    <p class="error" id="form-error" role="alert"></p>
+    <button type="submit" class="primary wide" id="submit-btn">Submit.</button>
+  </form>
+</aside>
+
+<dialog id="about">
+  <h2>About.</h2>
+  <p>boon. is a community platform that helps to mitigate the damage caused by natural disasters.
+    By reporting shortages or available resources, boon. speeds up preparation and relief
+    so that everyone can get and give the help they need.</p>
+  <p class="hint">Created at Knight Hacks 2019. Reports older than 14 days are hidden, because conditions change fast.
+    In an emergency, call your local emergency number first.</p>
+  <form method="dialog"><button class="primary">Got it.</button></form>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
